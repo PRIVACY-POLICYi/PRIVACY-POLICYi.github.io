@@ -26,7 +26,6 @@
             line-height: 1.6;
         }
 
-        /* Header / Sehemu ya Juu */
         header {
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: #fff;
@@ -80,7 +79,6 @@
             color: #ffffff;
         }
 
-        /* Kichaguzi cha lugha mbili kona ya juu kulia */
         .lang-group {
             display: inline-flex;
             background-color: #ffffff;
@@ -144,7 +142,6 @@
             opacity: 0.9;
         }
 
-        /* Container Kuu */
         .container {
             max-width: 1100px;
             margin: 16px auto 20px;
@@ -165,7 +162,6 @@
             text-align: center;
         }
 
-        /* Grid ya Kadi za Huduma */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -214,7 +210,6 @@
             margin-bottom: 15px;
         }
 
-        /* Vitufe vya bluu vya kulipia */
         .pay-btn {
             background-color: #007bff;
             color: #fff;
@@ -237,7 +232,6 @@
             cursor: not-allowed;
         }
 
-        /* Kitufe cha WhatsApp kinachoelea */
         .whatsapp-float {
             position: fixed;
             bottom: 20px;
@@ -260,7 +254,6 @@
             font-size: 1.4rem;
         }
 
-        /* Modal ya Kukuza Picha (Image Zoom) */
         .image-modal {
             display: none;
             position: fixed;
@@ -293,7 +286,6 @@
             cursor: pointer;
         }
 
-        /* Modal ya Maelezo (Terms, Privacy, About) na Admin */
         .info-modal {
             display: none;
             position: fixed;
@@ -399,7 +391,6 @@
             margin-top: 10px;
         }
 
-        /* Footer */
         footer {
             background-color: #1e3c72;
             color: #fff;
@@ -433,7 +424,6 @@
 </head>
 <body>
 
-    <!-- SEHEMU YA JUU (HEADER) -->
     <header>
         <div class="top-bar">
             <span class="location-badge" data-sw="Tupo Tanzania, Dar es Salaam" data-en="Located in Dar es Salaam, Tanzania">
@@ -459,7 +449,6 @@
     </header>
 
     <div class="container">
-        <!-- HALI YA MUUNGANISHO WA PI NETWORK -->
         <div id="piStatusBar" class="pi-status-bar" role="status" aria-live="polite">
             <span id="piStatusText"
                   data-sw="Inaandaa muunganisho wa Pi Network..."
@@ -469,13 +458,11 @@
             <span id="piUserBadge"></span>
         </div>
 
-        <!-- SEHEMU YA 1: USHAURI WA FANI ZA KIPATO -->
         <div class="center-title">
             <h2 class="section-title" data-sw="1. Ushauri wa Fani za Kipato" data-en="1. Income Career Guidance">1. Ushauri wa Fani za Kipato</h2>
         </div>
 
         <div class="services-grid">
-            <!-- 1A -->
             <div class="card" data-service-card="career_academic">
                 <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Fani za kielimu" onclick="zoomImage(this.src)">
                 <div class="card-body">
@@ -490,7 +477,6 @@
                 </div>
             </div>
 
-            <!-- 1B -->
             <div class="card" data-service-card="career_vocational">
                 <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80" alt="Fani za mitaani" onclick="zoomImage(this.src)">
                 <div class="card-body">
@@ -506,13 +492,11 @@
             </div>
         </div>
 
-        <!-- SEHEMU YA 2: MAFUNZO YA AI -->
         <div class="center-title">
             <h2 class="section-title" data-sw="2. Mafunzo ya AI" data-en="2. AI Training">2. Mafunzo ya AI</h2>
         </div>
 
         <div class="services-grid">
-            <!-- 2A -->
             <div class="card" data-service-card="ai_voice">
                 <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80" alt="Kuunda sauti" onclick="zoomImage(this.src)">
                 <div class="card-body">
@@ -527,7 +511,6 @@
                 </div>
             </div>
 
-            <!-- 2B -->
             <div class="card" data-service-card="ai_image">
                 <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80" alt="Kuunda picha" onclick="zoomImage(this.src)">
                 <div class="card-body">
@@ -542,7 +525,6 @@
                 </div>
             </div>
 
-            <!-- 2C -->
             <div class="card" data-service-card="ai_music">
                 <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Kuunda mziki" onclick="zoomImage(this.src)">
                 <div class="card-body">
@@ -557,7 +539,6 @@
                 </div>
             </div>
 
-            <!-- 2D -->
             <div class="card" data-service-card="ai_vision">
                 <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Kutafsiri picha" onclick="zoomImage(this.src)">
                 <div class="card-body">
@@ -572,7 +553,6 @@
                 </div>
             </div>
 
-            <!-- 2E -->
             <div class="card" data-service-card="ai_coding">
                 <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Kuandika code" onclick="zoomImage(this.src)">
                 <div class="card-body">
@@ -587,381 +567,214 @@
                 </div>
             </div>
 
-            <!-- 2F -->
             <div class="card" data-service-card="ai_ui_clone">
-                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80" alt="Kunakili mwonekano wa app" onclick="zoomImage(this.src)">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1be58e6e2?auto=format&fit=crop&w=600&q=80" alt="Kuanakili muonekano wa app" onclick="zoomImage(this.src)">
                 <div class="card-body">
-                    <h3 data-sw="(F) Kunakili mwonekano wa app" data-en="(F) Cloning App UI Design">(F) Kunakili mwonekano wa app</h3>
-                    <p class="price">0.0094 Pi</p>
+                    <h3 data-sw="(F) Kuanakili muonekano wa app" data-en="(F) UI / App Cloning">(F) Kuanakili muonekano wa app</h3>
+                    <p class="price">0.001 Pi</p>
                     <button type="button" class="pay-btn"
                             data-service-id="ai_ui_clone"
-                            data-amount="0.0094"
-                            data-memo="Mafunzo ya AI: Kunakili Mwonekano wa App"
-                            onclick="payWithPi(0.0094, 'Mafunzo ya AI: Kunakili Mwonekano wa App', 'ai_ui_clone')"
+                            data-amount="0.001"
+                            data-memo="Mafunzo ya AI: Muonekano wa App"
+                            onclick="payWithPi(0.001, 'Mafunzo ya AI: Muonekano wa App', 'ai_ui_clone')"
                             data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- KITUFE CHA WHATSAPP -->
-    <a href="https://wa.me/255698711607" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+    <a class="whatsapp-float" href="https://wa.me/255000000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
         <i class="fab fa-whatsapp"></i>
         <span>WhatsApp</span>
     </a>
 
-    <!-- MODAL YA KUKUZA PICHA -->
-    <div id="imgModal" class="image-modal" onclick="this.style.display='none'">
-        <span class="close-modal">&times;</span>
-        <img id="zoomedImg" src="" alt="Picha iliyokuzwa">
+    <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+        <span class="close-modal" onclick="closeImageModal()">&times;</span>
+        <img id="zoomedImg" alt="Zoomed service">
     </div>
 
-    <!-- MODAL YA MAELEZO YA CHINI -->
-    <div id="infoModal" class="info-modal">
-        <div class="info-modal-content">
+    <div id="infoModal" class="info-modal" onclick="closeInfoModal()">
+        <div class="info-modal-content" onclick="event.stopPropagation()">
             <span class="close-info" onclick="closeInfoModal()">&times;</span>
-            <h2 id="infoTitle"></h2>
-            <p id="infoText"></p>
+            <h2 id="infoModalTitle"></h2>
+            <div id="infoModalBody"></div>
         </div>
     </div>
 
-    <!-- MODAL YA ADMIN PANEL -->
-    <div id="adminModal" class="info-modal">
-        <div class="info-modal-content">
+    <div id="adminModal" class="info-modal" onclick="closeAdminModal()">
+        <div class="info-modal-content" onclick="event.stopPropagation()">
             <span class="close-info" onclick="closeAdminModal()">&times;</span>
-            <h2 data-sw="Admin Panel - Hariri Huduma" data-en="Admin Panel - Edit Services">Admin Panel - Hariri Huduma</h2>
-
+            <h2>Admin Panel - Hariri Huduma</h2>
             <div class="admin-field">
-                <label for="adminServiceSelect" data-sw="Chagua Huduma" data-en="Select Service">Chagua Huduma</label>
-                <select id="adminServiceSelect" onchange="loadServiceIntoAdmin()"></select>
+                <label for="adminServiceSelect">Chagua Huduma</label>
+                <select id="adminServiceSelect" onchange="loadAdminService()">
+                    <option value="career_academic">(A) Fani za kielimu</option>
+                    <option value="career_vocational">(B) Fani za mitaani</option>
+                    <option value="ai_voice">(A) Jinsi ya kuunda sauti</option>
+                    <option value="ai_image">(B) Kuunda picha</option>
+                    <option value="ai_music">(C) Kuunda mziki</option>
+                    <option value="ai_vision">(D) Kutafsiri picha</option>
+                    <option value="ai_coding">(E) Kuandika code</option>
+                    <option value="ai_ui_clone">(F) Kuanakili muonekano wa app</option>
+                </select>
             </div>
-
             <div class="admin-field">
-                <label for="adminPriceInput" data-sw="Bei Mpya (Pi)" data-en="New Price (Pi)">Bei Mpya (Pi)</label>
-                <input id="adminPriceInput" type="number" step="0.0001" min="0.0001" placeholder="0.005">
+                <label for="adminPriceInput">Bei Mpya (Pi)</label>
+                <input id="adminPriceInput" type="number" step="0.0001" min="0">
             </div>
-
             <div class="admin-field">
-                <label for="adminImageFile" data-sw="Pakia Picha Mpya (kutoka kifaa chako)" data-en="Upload New Image (from device)">Pakia Picha Mpya (kutoka kifaa chako)</label>
-                <input id="adminImageFile" type="file" accept="image/*" onchange="handleAdminFileUpload(event)">
+                <label for="adminImageFile">Pakia Picha Mpya (kutoka kifaa chako)</label>
+                <input id="adminImageFile" type="file" accept="image/*" onchange="previewAdminFile(this)">
             </div>
-
             <div class="admin-field">
-                <label for="adminImageUrl" data-sw="Au weka Link (URL) ya Picha" data-en="Or enter Image URL">Au weka Link (URL) ya Picha</label>
-                <input id="adminImageUrl" type="text" placeholder="https://..." oninput="previewAdminUrl()">
-                <img id="adminImagePreview" class="admin-preview" src="" alt="Muonekano wa picha">
+                <label for="adminImageUrl">Au weka Link (URL) ya Picha</label>
+                <input id="adminImageUrl" type="text" placeholder="https://images.unsplash.com/photo-...">
+                <img id="adminImagePreview" class="admin-preview" alt="Preview">
             </div>
-
             <div class="admin-actions">
-                <button type="button" class="save-btn" onclick="saveAdminChanges()" data-sw="Hifadhi Mabadiliko" data-en="Save Changes">Hifadhi Mabadiliko</button>
-                <button type="button" class="reset-btn" onclick="resetServiceDefaults()" data-sw="Rudisha Asili" data-en="Reset Defaults">Rudisha Asili</button>
+                <button type="button" class="save-btn" onclick="saveAdminService()">Hifadhi</button>
+                <button type="button" class="reset-btn" onclick="resetAdminService()">Rudisha Chaguo Awali</button>
             </div>
-
-            <p class="admin-note"
-               data-sw="Kumbuka: Mabadiliko yanahifadhiwa kwenye kivinjari hiki (localStorage). Kwa usalama wa kudumu wa watumiaji wote, unganisha na backend yako kupitia script.js."
-               data-en="Note: Changes are saved locally in this browser (localStorage). For persistent multi-user security, sync with your backend via script.js.">
-                Kumbuka: Mabadiliko yanahifadhiwa kwenye kivinjari hiki (localStorage). Kwa usalama wa kudumu wa watumiaji wote, unganisha na backend yako kupitia script.js.
-            </p>
+            <p class="admin-note">Mabadiliko huhifadhiwa kwenye kifaa hiki (localStorage).</p>
         </div>
     </div>
 
-    <!-- FOOTER / SEHEMU YA CHINI KABISA -->
-    <footer>
-        <div class="footer-links">
-            <button type="button" class="footer-btn" onclick="showInfo('terms')">TERMS & CONDITIONS</button>
-            <button type="button" class="footer-btn" onclick="showInfo('privacy')">PRIVACY POLICY</button>
-            <button type="button" class="footer-btn" onclick="showInfo('about')">ABOUT US</button>
-        </div>
-        <p>&copy; 2026 | Dar es Salaam, Tanzania</p>
-    </footer>
-
-    <!-- DARAJA LA UI NA MATUKIO YA PI (LINASOMWA NA script.js) -->
     <script>
-        const STORAGE_KEY = 'piskill_services_overrides_v1';
+        (function () {
+            const PI_VERSION = "2.0";
+            // Weka true ukijaribu kwenye Pi Testnet / Sandbox
+            const USE_SANDBOX = false;
 
-        const PiAppUI = {
-            lang: 'sw',
-            user: null,
-            sdkReady: false,
+            const statusBar = document.getElementById("piStatusBar");
+            const statusText = document.getElementById("piStatusText");
+            const userBadge = document.getElementById("piUserBadge");
+            const authBtn = document.getElementById("piAuthBtn");
 
-            setStatus(messageKey, type = 'info', customText = null) {
-                const bar = document.getElementById('piStatusBar');
-                const textEl = document.getElementById('piStatusText');
-                if (!bar || !textEl) return;
+            function setStatus(type, swMsg, enMsg) {
+                if (!statusBar || !statusText) return;
+                statusBar.className = "pi-status-bar " + (type || "");
+                const lang = document.documentElement.lang === "en" ? "en" : "sw";
+                statusText.dataset.sw = swMsg;
+                statusText.dataset.en = enMsg;
+                statusText.textContent = lang === "en" ? enMsg : swMsg;
+            }
 
-                bar.className = 'pi-status-bar' + (type === 'warn' ? ' warn' : type === 'ok' ? ' ok' : '');
-                if (customText) {
-                    textEl.dataset.liveText = 'true';
-                    textEl.textContent = customText;
-                    return;
-                }
-                textEl.dataset.liveText = 'false';
-                const sw = textEl.getAttribute('data-sw');
-                const en = textEl.getAttribute('data-en');
-                textEl.textContent = this.lang === 'sw' ? (sw || messageKey) : (en || messageKey);
-            },
-
-            setUser(user) {
-                this.user = user || null;
-                const badge = document.getElementById('piUserBadge');
-                const authBtn = document.getElementById('piAuthBtn');
-                if (badge) {
-                    badge.textContent = user && user.username ? `@${user.username}` : '';
-                }
-                if (authBtn && user && user.username) {
-                    authBtn.textContent = `@${user.username}`;
-                }
-                window.dispatchEvent(new CustomEvent('pi:user-changed', { detail: { user: this.user } }));
-            },
-
-            setPaymentsEnabled(enabled) {
-                document.querySelectorAll('.pay-btn').forEach(btn => {
-                    btn.disabled = !enabled;
-                });
-            },
-
-            initSdk(options = { version: '2.0', sandbox: false }) {
-                if (!window.Pi || typeof window.Pi.init !== 'function') {
-                    this.sdkReady = false;
-                    this.setPaymentsEnabled(false);
-                    this.setStatus(
-                        'Fungua ukurasa huu ndani ya Pi Browser ili kulipa kwa Pi.',
-                        'warn',
-                        this.lang === 'sw'
-                            ? 'Pi SDK haijapatikana. Fungua app hii ndani ya Pi Browser.'
-                            : 'Pi SDK not detected. Open this app inside Pi Browser.'
+            function initPiSdk() {
+                if (!window.Pi || typeof window.Pi.init !== "function") {
+                    setStatus(
+                        "warn",
+                        "Pi SDK haijapakiwa. Fungua kiungo hiki ndani ya Pi Browser.",
+                        "Pi SDK failed to load. Open this link inside Pi Browser."
                     );
                     return false;
                 }
-                window.Pi.init(options);
-                this.sdkReady = true;
-                this.setPaymentsEnabled(true);
-                window.dispatchEvent(new CustomEvent('pi:sdk-ready', { detail: options }));
+                window.Pi.init({ version: PI_VERSION, sandbox: USE_SANDBOX });
+                setStatus(
+                    "ok",
+                    "Pi SDK imeanza. Bonyeza 'Ingia na Pi' kuunganisha akaunti.",
+                    "Pi SDK ready. Click 'Sign in with Pi' to connect."
+                );
                 return true;
             }
-        };
 
-        window.PiAppUI = PiAppUI;
-
-        let currentLang = 'sw';
-        let adminDraftImageData = '';
-
-        function setLanguage(lang) {
-            currentLang = lang === 'en' ? 'en' : 'sw';
-            PiAppUI.lang = currentLang;
-            document.documentElement.lang = currentLang;
-
-            document.getElementById('langSwBtn').classList.toggle('active', currentLang === 'sw');
-            document.getElementById('langEnBtn').classList.toggle('active', currentLang === 'en');
-
-            document.querySelectorAll('[data-sw]').forEach(el => {
-                if (el.id === 'piStatusText' && el.dataset.liveText === 'true') return;
-                el.textContent = el.getAttribute(`data-${currentLang}`);
-            });
-
-            window.dispatchEvent(new CustomEvent('pi:lang-changed', { detail: { lang: currentLang } }));
-        }
-
-        function zoomImage(src) {
-            const modal = document.getElementById('imgModal');
-            const img = document.getElementById('zoomedImg');
-            img.src = src;
-            modal.style.display = 'flex';
-        }
-
-        function showInfo(type) {
-            const modal = document.getElementById('infoModal');
-            const title = document.getElementById('infoTitle');
-            const text = document.getElementById('infoText');
-
-            if (type === 'terms') {
-                title.textContent = 'TERMS & CONDITIONS';
-                text.textContent = currentLang === 'sw'
-                    ? 'Malipo yote yanafanyika kupitia Pi Coin. Huduma zitatolewa mara baada ya muamala kuthibitishwa kwenye mtandao wa Pi Network.'
-                    : 'All payments are processed via Pi Coin. Services will be delivered immediately after the transaction is confirmed on the Pi Network.';
-            } else if (type === 'privacy') {
-                title.textContent = 'PRIVACY POLICY';
-                text.textContent = currentLang === 'sw'
-                    ? 'Tunajali faragha yako. Hatuhifadhi nywila wala taarifa zako za siri za Pi Wallet. Taarifa za mawasiliano zinatumika kukuhudumia pekee.'
-                    : 'We respect your privacy. We do not store your passwords or secret Pi Wallet keys. Contact details are used solely to deliver your service.';
-            } else if (type === 'about') {
-                title.textContent = 'ABOUT US';
-                text.textContent = currentLang === 'sw'
-                    ? 'Tupo Dar es Salaam, Tanzania. Tunatoa ushauri wa fani za kipato na mafunzo ya kisasa ya AI popote ulipo duniani.'
-                    : 'We are located in Dar es Salaam, Tanzania. We provide income career guidance and modern AI training wherever you are.';
+            function onIncompletePaymentFound(payment) {
+                console.warn("Incomplete Pi payment:", payment);
             }
-            modal.style.display = 'flex';
-        }
 
-        function closeInfoModal() {
-            document.getElementById('infoModal').style.display = 'none';
-        }
-
-        function getServiceOverrides() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-            } catch {
-                return {};
-            }
-        }
-
-        function applyServiceOverrides() {
-            const overrides = getServiceOverrides();
-            Object.entries(overrides).forEach(([serviceId, data]) => {
-                const card = document.querySelector(`[data-service-card="${serviceId}"]`);
-                if (!card) return;
-
-                const btn = card.querySelector('.pay-btn');
-                const priceEl = card.querySelector('.price');
-                const imgEl = card.querySelector('img');
-                const memo = btn ? btn.getAttribute('data-memo') : serviceId;
-
-                if (data && typeof data.amount === 'number' && !Number.isNaN(data.amount)) {
-                    if (priceEl) priceEl.textContent = `${data.amount} Pi`;
-                    if (btn) {
-                        btn.setAttribute('data-amount', String(data.amount));
-                        btn.setAttribute('onclick', `payWithPi(${data.amount}, '${memo.replace(/'/g, "\\'")}', '${serviceId}')`);
+            async function defaultSignInWithPi() {
+                if (!initPiSdk()) return;
+                try {
+                    const scopes = ["username", "payments"];
+                    const auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
+                    const username = auth && auth.user && auth.user.username ? auth.user.username : "";
+                    window.piAuthResult = auth;
+                    if (authBtn) {
+                        authBtn.textContent = username ? "@" + username : "Pi Connected";
                     }
+                    if (userBadge) {
+                        userBadge.textContent = username ? "Akaunti: @" + username : "";
+                    }
+                    setStatus(
+                        "ok",
+                        username ? "Umeingia kama @" + username : "Umeingia na Pi.",
+                        username ? "Signed in as @" + username : "Signed in with Pi."
+                    );
+                } catch (err) {
+                    console.error("Pi auth error:", err);
+                    setStatus(
+                        "warn",
+                        "Imeshindikana kuingia na Pi. Hakikisha uko kwenye Pi Browser.",
+                        "Pi sign-in failed. Make sure you are in Pi Browser."
+                    );
                 }
-                if (data && data.image && imgEl) {
-                    imgEl.src = data.image;
-                }
-            });
-        }
-
-        function populateAdminServiceSelect() {
-            const select = document.getElementById('adminServiceSelect');
-            if (!select) return;
-            select.innerHTML = '';
-
-            document.querySelectorAll('[data-service-card]').forEach(card => {
-                const id = card.getAttribute('data-service-card');
-                const title = card.querySelector('h3')?.textContent || id;
-                const opt = document.createElement('option');
-                opt.value = id;
-                opt.textContent = title;
-                select.appendChild(opt);
-            });
-        }
-
-        function openAdminModal() {
-            populateAdminServiceSelect();
-            loadServiceIntoAdmin();
-            document.getElementById('adminModal').style.display = 'flex';
-        }
-
-        function closeAdminModal() {
-            document.getElementById('adminModal').style.display = 'none';
-            adminDraftImageData = '';
-            const fileInput = document.getElementById('adminImageFile');
-            if (fileInput) fileInput.value = '';
-        }
-
-        function loadServiceIntoAdmin() {
-            const serviceId = document.getElementById('adminServiceSelect').value;
-            const card = document.querySelector(`[data-service-card="${serviceId}"]`);
-            if (!card) return;
-
-            const btn = card.querySelector('.pay-btn');
-            const img = card.querySelector('img');
-            const currentAmount = btn ? btn.getAttribute('data-amount') : '';
-            const currentSrc = img ? img.src : '';
-
-            document.getElementById('adminPriceInput').value = currentAmount;
-            document.getElementById('adminImageUrl').value = currentSrc.startsWith('data:') ? '' : currentSrc;
-            document.getElementById('adminImagePreview').src = currentSrc;
-            adminDraftImageData = '';
-        }
-
-        function handleAdminFileUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = () => {
-                adminDraftImageData = String(reader.result || '');
-                document.getElementById('adminImagePreview').src = adminDraftImageData;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function previewAdminUrl() {
-            const url = document.getElementById('adminImageUrl').value.trim();
-            if (!url) return;
-            adminDraftImageData = '';
-            document.getElementById('adminImagePreview').src = url;
-        }
-
-        function saveAdminChanges() {
-            const serviceId = document.getElementById('adminServiceSelect').value;
-            const amount = parseFloat(document.getElementById('adminPriceInput').value);
-            const urlInput = document.getElementById('adminImageUrl').value.trim();
-            const image = adminDraftImageData || urlInput;
-
-            if (!serviceId || Number.isNaN(amount) || amount <= 0) {
-                alert(currentLang === 'sw' ? 'Weka bei sahihi ya Pi.' : 'Enter a valid Pi amount.');
-                return;
             }
 
-            const overrides = getServiceOverrides();
-            overrides[serviceId] = {
-                amount,
-                image: image || overrides[serviceId]?.image || ''
-            };
-
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
-            } catch {
-                alert(currentLang === 'sw' ? 'Picha ni kubwa sana kwa hifadhi ya kivinjari.' : 'Image is too large for browser storage.');
-                return;
+            if (authBtn) {
+                authBtn.addEventListener("click", function () {
+                    if (typeof window.signInWithPi === "function") {
+                        window.signInWithPi();
+                    } else {
+                        defaultSignInWithPi();
+                    }
+                });
             }
 
-            applyServiceOverrides();
-            window.dispatchEvent(new CustomEvent('pi:services-updated', { detail: { serviceId, amount, image } }));
-            closeAdminModal();
-        }
+            if (typeof window.setLanguage !== "function") {
+                window.setLanguage = function (lang) {
+                    document.documentElement.lang = lang === "en" ? "en" : "sw";
+                    document.querySelectorAll("[data-sw][data-en]").forEach(function (el) {
+                        el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-sw");
+                    });
+                    document.getElementById("langSwBtn")?.classList.toggle("active", lang !== "en");
+                    document.getElementById("langEnBtn")?.classList.toggle("active", lang === "en");
+                };
+            }
 
-        function resetServiceDefaults() {
-            localStorage.removeItem(STORAGE_KEY);
-            window.location.reload();
-        }
+            if (typeof window.zoomImage !== "function") {
+                window.zoomImage = function (src) {
+                    const modal = document.getElementById("imageModal");
+                    const img = document.getElementById("zoomedImg");
+                    if (modal && img) {
+                        img.src = src;
+                        modal.style.display = "flex";
+                    }
+                };
+            }
+            if (typeof window.closeImageModal !== "function") {
+                window.closeImageModal = function () {
+                    const modal = document.getElementById("imageModal");
+                    if (modal) modal.style.display = "none";
+                };
+            }
 
-        // Inaita uthibitisho au malipo yaliyopo ndani ya script.js
-        document.getElementById('piAuthBtn').addEventListener('click', () => {
-            if (typeof window.authenticatePiUser === 'function') {
-                window.authenticatePiUser();
+            if (typeof window.openAdminModal !== "function") {
+                window.openAdminModal = function () {
+                    const m = document.getElementById("adminModal");
+                    if (m) m.style.display = "flex";
+                };
+            }
+            if (typeof window.closeAdminModal !== "function") {
+                window.closeAdminModal = function () {
+                    const m = document.getElementById("adminModal");
+                    if (m) m.style.display = "none";
+                };
+            }
+            if (typeof window.closeInfoModal !== "function") {
+                window.closeInfoModal = function () {
+                    const m = document.getElementById("infoModal");
+                    if (m) m.style.display = "none";
+                };
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initPiSdk);
             } else {
-                window.dispatchEvent(new CustomEvent('pi:auth-requested'));
+                initPiSdk();
             }
-        });
-
-        function payWithPi(amount, memo, serviceId = '') {
-            const card = serviceId ? document.querySelector(`[data-service-card="${serviceId}"]`) : null;
-            const latestAmount = card?.querySelector('.pay-btn')?.getAttribute('data-amount');
-            const finalAmount = latestAmount ? parseFloat(latestAmount) : amount;
-
-            if (typeof window.startPiPayment === 'function') {
-                window.startPiPayment({ amount: finalAmount, memo, serviceId, lang: currentLang });
-            } else {
-                PiAppUI.setStatus(
-                    'script.js haijapakia',
-                    'warn',
-                    currentLang === 'sw'
-                        ? 'Mfumo wa malipo (script.js) haujapakia bado. Jaribu tena.'
-                        : 'Payment handler (script.js) is not loaded yet. Please retry.'
-                );
-            }
-        }
-
-        // Jaribio la awali la kuwasha SDK; script.js inaweza kuita PiAppUI.initSdk({ version: '2.0', sandbox: true/false })
-        window.addEventListener('DOMContentLoaded', () => {
-            applyServiceOverrides();
-            setLanguage('sw');
-            PiAppUI.initSdk({ version: '2.0', sandbox: false });
-        });
+        })();
     </script>
 
-    <!-- Muunganisho mkuu wa Pi Auth, Approve, Complete & Backend Verification -->
-    <script src="script.js"></script>
+    <!-- Kiunganishi cha faili la script.js -->
+    <script src="./script.js"></script>
 </body>
 </html>
