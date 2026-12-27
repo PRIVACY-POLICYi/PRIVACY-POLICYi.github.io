@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <!-- Inamwezesha mteja kukuza (zoom) picha na ukurasa kwa kuitanua na vidole -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Huduma za Ushauri na Mafunzo ya AI - Pi Network</title>
+    
+    <!-- Pi Network SDK -->
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <script>
+        Pi.init({ version: "2.0", sandbox: false });
+    </script>
+
+    <!-- Font Awesome kwa ajili ya alama (Icons) kama WhatsApp -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fb;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header / Sehemu ya Juu */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            padding: 15px 20px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .location-badge {
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        /* Kitufe cha kubadili lugha kona ya kulia */
+        .lang-switch {
+            background-color: #ffffff;
+            color: #1e3c72;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        header p.subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Container Kuu */
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 30px 0 20px;
+            color: #1e3c72;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #007bff;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .center-title {
+            text-align: center;
+        }
+
+        /* Grid ya Kadi za Huduma */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            cursor: zoom-in;
+        }
+
+        .card-body {
+            padding: 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-body h3 {
+            font-size: 1.2rem;
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+
+        /* Vitufe vya bluu vya kulipia */
+        .pay-btn {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .pay-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Kitufe cha WhatsApp kinachoelea */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .whatsapp-float i {
+            font-size: 1.4rem;
+        }
+
+        /* Modal ya Kukuza Picha (Image Zoom) */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.92);
+            overflow: auto;
+            justify-content: center;
+            align-items: center;
+            touch-action: pinch-zoom;
+        }
+
+        .image-modal img {
+            max-width: 95%;
+            max-height: 90%;
+            border-radius: 8px;
+            touch-action: pinch-zoom;
+        }
+
+        .close-modal {
+            position: fixed;
+            top: 20px;
+            right: 25px;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Modal ya Maelezo (Terms, Privacy, About) */
+        .info-modal {
+            display: none;
+            position: fixed;
+            z-index: 1500;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .info-modal-content {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+        }
+
+        .info-modal-content h2 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .close-info {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e3c72;
+            color: #fff;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .footer-btn:hover {
+            background: rgba(255,255,255,0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SEHEMU YA JUU (HEADER) -->
+    <header>
+        <div class="top-bar">
+            <span class="location-badge" data-sw="Tupo Tanzania, Dar es Salaam" data-en="Located in Dar es Salaam, Tanzania">
+                Tupo Tanzania, Dar es Salaam
+            </span>
+            <button id="langToggle" class="lang-switch" onclick="toggleLanguage()">English</button>
+        </div>
+        <h1 data-sw="HUDUMA ZETU" data-en="OUR SERVICES">HUDUMA ZETU</h1>
+        <p class="subtitle" data-sw="Huduma ni popote ulipo | Malipo kwa Pi Coin" data-en="Service wherever you are | Payments via Pi Coin">
+            Huduma ni popote ulipo | Malipo kwa Pi Coin
+        </p>
+    </header>
+
+    <div class="container">
+        <!-- SEHEMU YA 1: USHAURI WA FANI ZA KIPATO -->
+        <div class="center-title">
+            <h2 class="section-title" data-sw="1. Ushauri wa Fani za Kipato" data-en="1. Income Career Guidance">1. Ushauri wa Fani za Kipato</h2>
+        </div>
+
+        <div class="services-grid">
+            <!-- 1A -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Fani za kielimu" onclick="zoomImage(this.src)">
+                <div class="card-body">
+                    <h3 data-sw="(A) Fani za kielimu" data-en="(A) Academic Careers">(A) Fani za kielimu</h3>
+                    <p class="price">0.0003 Pi</p>
+                    <button class="pay-btn" onclick="payWithPi(0.0003, 'Ushauri wa Fani za Kielimu')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                </div>
+            </div>
+
+            <!-- 1B -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80" alt="Fani za mitaani" onclick="zoomImage(this.src)">
+                <div class="card-body">
+                    <h3 data-sw="(B) Fani za mitaani" data-en="(B) Vocational / Street Skills">(B) Fani za mitaani</h3>
+                    <p class="price">0.0004 Pi</p>
+                    <button class="pay-btn" onclick="payWithPi(0.0004, 'Ushauri wa Fani za Mitaani')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEHEMU YA 2: MAFUNZO YA AI -->
+        <div class="center-title">
+            <h2 class="section-title" data-sw="2. Mafunzo ya AI" data-en="2. AI Training">2. Mafunzo ya AI</h2>
+        </div>
+
+        <div class="services-grid">
+            <!-- 2A -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80" alt="Kuunda sauti" onclick="zoomImage(this.src)">
+                <div class="card-body">
+                    <h3 data-sw="(A) Jinsi ya kuunda sauti" data-en="(A) How to generate AI voice">(A) Jinsi ya kuunda sauti</h3>
+                    <p class="price">0.008 Pi</p>
+                    <button class="pay-btn" onclick="payWithPi(0.008, 'Mafunzo ya AI: Kuunda Sauti')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                </div>
+            </div>
+
+            <!-- 2B -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80" alt="Kuunda picha" onclick="zoomImage(this.src)">
+                <div class="card-body">
+                    <h3 data-sw="(B) Kuunda picha" data-en="(B) AI Image Generation">(B) Kuunda picha</h3>
+                    <p class="price">0.005 Pi</p>
+                    <button class="pay-btn" onclick="payWithPi(0.005, 'Mafunzo ya AI: Kuunda Picha')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                </div>
+            </div>
+
+            <!-- 2C -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Kuunda mziki" onclick="zoomImage(this.src)">
+                <div class="card-body">
+                    <h3 data-sw="(C) Kuunda mziki" data-en="(C) AI Music Creation">(C) Kuunda mziki</h3>
+                    <p class="price">0.009 Pi</p>
+                    <button class="pay-btn" onclick="payWithPi(0.009, 'Mafunzo ya AI: Kuunda Mziki')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                </div>
+            </div>
+
+            <!-- 2D -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Kutafsiri picha" onclick="zoomImage(this.src)">
+                <div class="card-body">
+                    <h3 data-sw="(D) Kutafsiri picha" data-en="(D) Image Analysis & Translation">(D) Kutafsiri picha</h3>
+                    <p class="price">0.0006 Pi</p>
+                    <button class="pay-btn" onclick="payWithPi(0.0006, 'Mafunzo ya AI: Kutafsiri Picha')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                </div>
+            </div>
+
+            <!-- 2E -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Kuandika code" onclick="zoomImage(this.src)">
+                <div class="card-body">
+                    <h3 data-sw="(E) Kuandika code" data-en="(E) Coding with AI">(E) Kuandika code</h3>
+                    <p class="price">0.0008 Pi</p>
+                    <button class="pay-btn" onclick="payWithPi(0.0008, 'Mafunzo ya AI: Kuandika Code')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                </div>
+            </div>
+
+            <!-- 2F -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80" alt="Kunakili mwonekano wa app" onclick="zoomImage(this.src)">
+                <div class="card-body">
+                    <h3 data-sw="(F) Kunakili mwonekano wa app" data-en="(F) Cloning App UI Design">(F) Kunakili mwonekano wa app</h3>
+                    <p class="price">0.0094 Pi</p>
+                    <button class="pay-btn" onclick="payWithPi(0.0094, 'Mafunzo ya AI: Kunakili Mwonekano wa App')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KITUFE CHA WHATSAPP -->
+    <a href="https://wa.me/255698711607" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+        <span>WhatsApp</span>
+    </a>
+
+    <!-- MODAL YA KUKUZA PICHA -->
+    <div id="imgModal" class="image-modal" onclick="this.style.display='none'">
+        <span class="close-modal">&times;</span>
+        <img id="zoomedImg" src="">
+    </div>
+
+    <!-- MODAL YA MAELEZO YA CHINI -->
+    <div id="infoModal" class="info-modal">
+        <div class="info-modal-content">
+            <span class="close-info" onclick="closeInfoModal()">&times;</span>
+            <h2 id="infoTitle"></h2>
+            <p id="infoText"></p>
+        </div>
+    </div>
+
+    <!-- FOOTER / SEHEMU YA CHINI KABISA -->
+    <footer>
+        <div class="footer-links">
+            <button class="footer-btn" onclick="showInfo('terms')">TERMS & CONDITIONS</button>
+            <button class="footer-btn" onclick="showInfo('privacy')">PRIVACY POLICY</button>
+            <button class="footer-btn" onclick="showInfo('about')">ABOUT US</button>
+        </div>
+        <p>&copy; 2026 | Dar es Salaam, Tanzania</p>
+    </footer>
+
+    <!-- KODI YA KUDHIBITI LUGHA, ZOOM NA MAELEZO -->
+    <script>
+        let currentLang = 'sw';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'sw' ? 'en' : 'sw';
+            const toggleBtn = document.getElementById('langToggle');
+            toggleBtn.textContent = currentLang === 'sw' ? 'English' : 'Kiswahili';
+
+            document.querySelectorAll('[data-sw]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+
+        function zoomImage(src) {
+            const modal = document.getElementById('imgModal');
+            const img = document.getElementById('zoomedImg');
+            img.src = src;
+            modal.style.display = 'flex';
+        }
+
+        function showInfo(type) {
+            const modal = document.getElementById('infoModal');
+            const title = document.getElementById('infoTitle');
+            const text = document.getElementById('infoText');
+
+            if (type === 'terms') {
+                title.textContent = 'TERMS & CONDITIONS';
+                text.textContent = currentLang === 'sw'
+                    ? 'Malipo yote yanafanyika kupitia Pi Coin. Huduma zitatolewa mara baada ya muamala kuthibitishwa kwenye mtandao wa Pi Network.'
+                    : 'All payments are processed via Pi Coin. Services will be delivered immediately after the transaction is confirmed on the Pi Network.';
+            } else if (type === 'privacy') {
+                title.textContent = 'PRIVACY POLICY';
+                text.textContent = currentLang === 'sw'
+                    ? 'Tunajali faragha yako. Hatuhifadhi nywila wala taarifa zako za siri za Pi Wallet. Taarifa za mawasiliano zinatumika kukuhudumia pekee.'
+                    : 'We respect your privacy. We do not store your passwords or secret Pi Wallet keys. Contact details are used solely to deliver your service.';
+            } else if (type === 'about') {
+                title.textContent = 'ABOUT US';
+                text.textContent = currentLang === 'sw'
+                    ? 'Tupo Dar es Salaam, Tanzania. Tunatoa ushauri wa fani za kipato na mafunzo ya kisasa ya AI popote ulipo duniani.'
+                    : 'We are located in Dar es Salaam, Tanzania. We provide income career guidance and modern AI training wherever you are.';
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        // Fallback ya kitufe cha kulipia kama script.js bado haijawekwa
+        function payWithPi(amount, memo) {
+            if (typeof window.startPiPayment === 'function') {
+                window.startPiPayment(amount, memo);
+            } else {
+                alert((currentLang === 'sw' ? 'Unalipia: ' : 'Paying for: ') + memo + '\n' + (currentLang === 'sw' ? 'Kiasi: ' : 'Amount: ') + amount + ' Pi');
+            }
+        }
+    </script>
+
+    <!-- Mstari wa kuunganisha script.js ili malipo ya Pi yasisumbue -->
+    <script src="script.js"></script>
+</body>
+</html>
