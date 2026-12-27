@@ -1,19 +1,37 @@
-// script.js — Pi SDK Sign-In & Payment Flow (Frontend)
+// script.js — Pi SDK Sign-In & Payment Flow (Frontend) — IMEREKEBISHWA
 
 const CONFIG = {
   version: "2.0",
-  sandbox: true, // Badilisha kuwa false ukiwa tayari kwa Mainnet (production)
-  backendBaseUrl: "https://YOUR_BACKEND_URL_HERE", // Weka URL ya server yako (si GitHub Pages)
+  // App yako inafunguliwa kwenye pinet.com ndani ya Pi Browser, kwa hiyo sandbox ni false.
+  // Lazima ilingane na USE_SANDBOX ndani ya index.html.
+  sandbox: false,
+  // Weka URL ya server inayoendesha mafaili ya api/ (mfano Vercel). Bila slash mwishoni.
+  backendBaseUrl: "https://privacy-policyigithubio.vercel.app",
+  // Njia hizi zinalingana na mafaili api/approve.js, api/complete.js, api/incomplete.js
+  paths: {
+    approve: "/api/approve",
+    complete: "/api/complete",
+    incomplete: "/api/incomplete"
+  },
   scopes: ["username", "payments"]
 };
 
 let currentUser = null;
 let isPiReady = false;
 
+// Inaandika ujumbe kwenye kisanduku cha hali kilichopo kwenye index.html (id="piStatusText")
 function setStatus(message) {
-  const el = document.getElementById("pi-status") || document.querySelector("[data-pi-status]");
-  if (el) el.textContent = message;
+  const el = document.getElementById("piStatusText");
+  if (el) {
+    el.textContent = message;
+    el.dataset.sw = message;
+    el.dataset.en = message;
+  }
   console.log("[Pi Status]:", message);
+}
+
+function backendReady() {
+  return CONFIG.backendBaseUrl && !CONFIG.backendBaseUrl.includes("YOUR_BACKEND_URL_HERE");
 }
 
 function initPiSDK() {
@@ -21,14 +39,9 @@ function initPiSDK() {
     setStatus("SDK ya Pi haijapakia. Hakikisha unafungua ndani ya Pi Browser.");
     return false;
   }
-
   try {
-    window.Pi.init({
-      version: CONFIG.version,
-      sandbox: CONFIG.sandbox
-    });
+    window.Pi.init({ version: CONFIG.version, sandbox: CONFIG.sandbox });
     isPiReady = true;
-    setStatus("Pi SDK iko tayari.");
     return true;
   } catch (err) {
     console.error("Pi.init error:", err);
@@ -43,7 +56,6 @@ async function postToBackend(path, payload) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
   });
-
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`Backend error (${res.status}): ${text}`);
@@ -53,15 +65,12 @@ async function postToBackend(path, payload) {
 
 function onIncompletePaymentFound(payment) {
   console.warn("Malipo yaliyokwama yamepatikana:", payment);
+  if (!backendReady()) return;
   setStatus("Kuna malipo ya zamani yanakamilishwa...");
-
-  // Tuma kwenye backend yako ili yakamilishwe au kughairiwa ipasavyo
-  postToBackend("/api/pi/incomplete", {
+  postToBackend(CONFIG.paths.incomplete, {
     paymentId: payment.identifier,
     txid: payment.transaction && payment.transaction.txid
-  }).catch((err) => {
-    console.error("Imeshindwa kushughulikia malipo yaliyokwama:", err);
-  });
+  }).catch((err) => console.error("Imeshindwa kushughulikia malipo yaliyokwama:", err));
 }
 
 async function signInWithPi() {
@@ -69,108 +78,98 @@ async function signInWithPi() {
 
   setStatus("Inaunganisha na akaunti yako ya Pi...");
   try {
-    const authResult = await window.Pi.authenticate(
-      CONFIG.scopes,
-      onIncompletePaymentFound
-    );
-
+    const authResult = await window.Pi.authenticate(CONFIG.scopes, onIncompletePaymentFound);
     currentUser = authResult.user;
 
-    // Hiari: thibitisha accessToken kwenye backend yako
-    if (CONFIG.backendBaseUrl && !CONFIG.backendBaseUrl.includes("YOUR_BACKEND_URL_HERE")) {
-      await postToBackend("/api/pi/verify-auth", {
-        accessToken: authResult.accessToken,
-        user: authResult.user
-      });
-    }
+    const authBtn = document.getElementById("piAuthBtn");
+    if (authBtn) authBtn.textContent = "@" + currentUser.username;
+    const badge = document.getElementById("piUserBadge");
+    if (badge) badge.textContent = "Akaunti: @" + currentUser.username;
 
     setStatus(`Umeingia kama @${currentUser.username}`);
     return authResult;
   } catch (err) {
     console.error("Pi authenticate error:", err);
-    setStatus("Imeshindwa kuingia na Pi Network.");
+    setStatus("Imeshindwa kuingia na Pi Network: " + (err && err.message ? err.message : err));
     return null;
   }
 }
 
-async function payWithPi({ amount, memo, metadata = {} }) {
+// Inakubali njia zote mbili:
+//   payWithPi(0.0003, "Memo", "item_id")            <- jinsi index.html inavyoita
+//   payWithPi({ amount, memo, metadata })
+async function payWithPi(amountOrOptions, memoArg, itemIdArg) {
+  const opts =
+    amountOrOptions !== null && typeof amountOrOptions === "object"
+      ? amountOrOptions
+      : { amount: amountOrOptions, memo: memoArg, metadata: { itemId: itemIdArg || "" } };
+  const amount = Number(opts.amount);
+  const memo = opts.memo || "Malipo ya huduma";
+  const metadata = opts.metadata || {};
+
+  if (!amount || amount <= 0) {
+    setStatus("Kiasi cha malipo si sahihi.");
+    return;
+  }
+
+  if (!backendReady()) {
+    setStatus("Malipo hayawezi kuanza: weka backendBaseUrl ndani ya script.js kwanza.");
+    return;
+  }
+
   if (!currentUser) {
     const auth = await signInWithPi();
     if (!auth) return;
   }
 
-  if (!amount || Number(amount) <= 0) {
-    setStatus("Kiasi cha malipo si sahihi.");
-    return;
-  }
-
   setStatus(`Inaandaa malipo ya ${amount} Pi...`);
 
   const paymentData = {
-    amount: Number(amount),
-    memo: memo || "Malipo ya huduma",
-    metadata: {
-      ...metadata,
-      username: currentUser.username,
-      timestamp: Date.now()
-    }
+    amount,
+    memo,
+    metadata: { ...metadata, username: currentUser.username, timestamp: Date.now() }
   };
 
   const callbacks = {
     onReadyForServerApproval: async (paymentId) => {
       setStatus("Inaidhinisha malipo kwenye server...");
-      await postToBackend("/api/pi/approve", { paymentId });
+      try {
+        await postToBackend(CONFIG.paths.approve, { paymentId });
+      } catch (err) {
+        console.error(err);
+        setStatus("Server imeshindwa kuidhinisha malipo: " + err.message);
+      }
     },
-
     onReadyForServerCompletion: async (paymentId, txid) => {
       setStatus("Inakamilisha muamala kwenye blockchain...");
-      const result = await postToBackend("/api/pi/complete", { paymentId, txid });
-      setStatus("Malipo yamekamilika kikamilifu!");
-      return result;
+      try {
+        await postToBackend(CONFIG.paths.complete, { paymentId, txid });
+        setStatus("Malipo yamekamilika kikamilifu!");
+      } catch (err) {
+        console.error(err);
+        setStatus("Server imeshindwa kukamilisha malipo: " + err.message);
+      }
     },
-
-    onCancel: (paymentId) => {
-      console.log("Malipo yameghairiwa:", paymentId);
-      setStatus("Malipo yameghairiwa.");
-    },
-
+    onCancel: () => setStatus("Malipo yameghairiwa."),
     onError: (error, payment) => {
       console.error("Payment error:", error, payment);
-      setStatus("Hitilafu imetokea wakati wa malipo.");
+      setStatus("Hitilafu wakati wa malipo: " + (error && error.message ? error.message : error));
     }
   };
 
   try {
-    return await window.Pi.createPayment(paymentData, callbacks);
+    window.Pi.createPayment(paymentData, callbacks);
   } catch (err) {
     console.error("createPayment failed:", err);
     setStatus("Imeshindwa kuanzisha malipo.");
   }
 }
 
-// Unganisha vitufe vyako kwenye index.html
 document.addEventListener("DOMContentLoaded", () => {
   initPiSDK();
-
-  const loginBtn = document.getElementById("pi-login-btn");
-  if (loginBtn) {
-    loginBtn.addEventListener("click", () => signInWithPi());
-  }
-
-  // Mfano: weka data-amount="0.0003" na data-memo="Fani za kielimu" kwenye vitufe vya malipo
-  document.querySelectorAll("[data-pi-pay]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const amount = btn.getAttribute("data-amount");
-      const memo = btn.getAttribute("data-memo") || "Huduma ya Pi";
-      const itemId = btn.getAttribute("data-item-id") || "";
-      payWithPi({ amount, memo, metadata: { itemId } });
-    });
-  });
 });
 
-// Ruhusu kuitwa moja kwa moja ikihitajika
-window.PiApp = {
-  initPiSDK,
-  signInWithPi,
-  payWithPi
-};
+// Inafanya functions zipatikane kwa onclick="..." kwenye index.html
+window.signInWithPi = signInWithPi;
+window.payWithPi = payWithPi;
+window.PiApp = { initPiSDK, signInWithPi, payWithPi };
