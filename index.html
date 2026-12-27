@@ -5,12 +5,9 @@
     <!-- Inamwezesha mteja kukuza (zoom) picha na ukurasa kwa kuitanua na vidole -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Huduma za Ushauri na Mafunzo ya AI - Pi Network</title>
-    
+
     <!-- Pi Network SDK -->
     <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-    <script>
-        Pi.init({ version: "2.0", sandbox: false });
-    </script>
 
     <!-- Font Awesome kwa ajili ya alama (Icons) kama WhatsApp -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -42,6 +39,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
             margin-bottom: 15px;
         }
 
@@ -50,6 +49,51 @@
             background: rgba(255, 255, 255, 0.2);
             padding: 5px 12px;
             border-radius: 20px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pi-status-bar {
+            max-width: 1100px;
+            margin: 14px auto 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #e9f2ff;
+            color: #1e3c72;
+            border: 1px solid #b6d4fe;
+        }
+
+        .pi-status-bar.warn {
+            background: #fff3cd;
+            color: #664d03;
+            border-color: #ffecb5;
+        }
+
+        .pi-status-bar.ok {
+            background: #d1e7dd;
+            color: #0f5132;
+            border-color: #badbcc;
+        }
+
+        .auth-btn {
+            background-color: #ffb703;
+            color: #1e3c72;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.85rem;
         }
 
         /* Kitufe cha kubadili lugha kona ya kulia */
@@ -78,13 +122,13 @@
         /* Container Kuu */
         .container {
             max-width: 1100px;
-            margin: 20px auto;
+            margin: 16px auto 20px;
             padding: 0 15px;
         }
 
         .section-title {
             text-align: center;
-            margin: 30px 0 20px;
+            margin: 28px 0 20px;
             color: #1e3c72;
             font-size: 1.5rem;
             border-bottom: 2px solid #007bff;
@@ -159,8 +203,13 @@
             transition: background-color 0.2s;
         }
 
-        .pay-btn:hover {
+        .pay-btn:hover:not(:disabled) {
             background-color: #0056b3;
+        }
+
+        .pay-btn:disabled {
+            background-color: #9bb8d8;
+            cursor: not-allowed;
         }
 
         /* Kitufe cha WhatsApp kinachoelea */
@@ -297,7 +346,12 @@
             <span class="location-badge" data-sw="Tupo Tanzania, Dar es Salaam" data-en="Located in Dar es Salaam, Tanzania">
                 Tupo Tanzania, Dar es Salaam
             </span>
-            <button id="langToggle" class="lang-switch" onclick="toggleLanguage()">English</button>
+            <div class="top-actions">
+                <button id="piAuthBtn" type="button" class="auth-btn" data-sw="Ingia na Pi" data-en="Sign in with Pi">
+                    Ingia na Pi
+                </button>
+                <button id="langToggle" type="button" class="lang-switch" onclick="toggleLanguage()">English</button>
+            </div>
         </div>
         <h1 data-sw="HUDUMA ZETU" data-en="OUR SERVICES">HUDUMA ZETU</h1>
         <p class="subtitle" data-sw="Huduma ni popote ulipo | Malipo kwa Pi Coin" data-en="Service wherever you are | Payments via Pi Coin">
@@ -306,6 +360,16 @@
     </header>
 
     <div class="container">
+        <!-- HALI YA MUUNGANISHO WA PI NETWORK -->
+        <div id="piStatusBar" class="pi-status-bar" role="status" aria-live="polite">
+            <span id="piStatusText"
+                  data-sw="Inaandaa muunganisho wa Pi Network..."
+                  data-en="Initializing Pi Network connection...">
+                Inaandaa muunganisho wa Pi Network...
+            </span>
+            <span id="piUserBadge"></span>
+        </div>
+
         <!-- SEHEMU YA 1: USHAURI WA FANI ZA KIPATO -->
         <div class="center-title">
             <h2 class="section-title" data-sw="1. Ushauri wa Fani za Kipato" data-en="1. Income Career Guidance">1. Ushauri wa Fani za Kipato</h2>
@@ -318,7 +382,12 @@
                 <div class="card-body">
                     <h3 data-sw="(A) Fani za kielimu" data-en="(A) Academic Careers">(A) Fani za kielimu</h3>
                     <p class="price">0.0003 Pi</p>
-                    <button class="pay-btn" onclick="payWithPi(0.0003, 'Ushauri wa Fani za Kielimu')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                    <button type="button" class="pay-btn"
+                            data-service-id="career_academic"
+                            data-amount="0.0003"
+                            data-memo="Ushauri wa Fani za Kielimu"
+                            onclick="payWithPi(0.0003, 'Ushauri wa Fani za Kielimu', 'career_academic')"
+                            data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
                 </div>
             </div>
 
@@ -328,7 +397,12 @@
                 <div class="card-body">
                     <h3 data-sw="(B) Fani za mitaani" data-en="(B) Vocational / Street Skills">(B) Fani za mitaani</h3>
                     <p class="price">0.0004 Pi</p>
-                    <button class="pay-btn" onclick="payWithPi(0.0004, 'Ushauri wa Fani za Mitaani')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                    <button type="button" class="pay-btn"
+                            data-service-id="career_vocational"
+                            data-amount="0.0004"
+                            data-memo="Ushauri wa Fani za Mitaani"
+                            onclick="payWithPi(0.0004, 'Ushauri wa Fani za Mitaani', 'career_vocational')"
+                            data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
                 </div>
             </div>
         </div>
@@ -345,7 +419,12 @@
                 <div class="card-body">
                     <h3 data-sw="(A) Jinsi ya kuunda sauti" data-en="(A) How to generate AI voice">(A) Jinsi ya kuunda sauti</h3>
                     <p class="price">0.008 Pi</p>
-                    <button class="pay-btn" onclick="payWithPi(0.008, 'Mafunzo ya AI: Kuunda Sauti')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                    <button type="button" class="pay-btn"
+                            data-service-id="ai_voice"
+                            data-amount="0.008"
+                            data-memo="Mafunzo ya AI: Kuunda Sauti"
+                            onclick="payWithPi(0.008, 'Mafunzo ya AI: Kuunda Sauti', 'ai_voice')"
+                            data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
                 </div>
             </div>
 
@@ -355,7 +434,12 @@
                 <div class="card-body">
                     <h3 data-sw="(B) Kuunda picha" data-en="(B) AI Image Generation">(B) Kuunda picha</h3>
                     <p class="price">0.005 Pi</p>
-                    <button class="pay-btn" onclick="payWithPi(0.005, 'Mafunzo ya AI: Kuunda Picha')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                    <button type="button" class="pay-btn"
+                            data-service-id="ai_image"
+                            data-amount="0.005"
+                            data-memo="Mafunzo ya AI: Kuunda Picha"
+                            onclick="payWithPi(0.005, 'Mafunzo ya AI: Kuunda Picha', 'ai_image')"
+                            data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
                 </div>
             </div>
 
@@ -365,7 +449,12 @@
                 <div class="card-body">
                     <h3 data-sw="(C) Kuunda mziki" data-en="(C) AI Music Creation">(C) Kuunda mziki</h3>
                     <p class="price">0.009 Pi</p>
-                    <button class="pay-btn" onclick="payWithPi(0.009, 'Mafunzo ya AI: Kuunda Mziki')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                    <button type="button" class="pay-btn"
+                            data-service-id="ai_music"
+                            data-amount="0.009"
+                            data-memo="Mafunzo ya AI: Kuunda Mziki"
+                            onclick="payWithPi(0.009, 'Mafunzo ya AI: Kuunda Mziki', 'ai_music')"
+                            data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
                 </div>
             </div>
 
@@ -375,7 +464,12 @@
                 <div class="card-body">
                     <h3 data-sw="(D) Kutafsiri picha" data-en="(D) Image Analysis & Translation">(D) Kutafsiri picha</h3>
                     <p class="price">0.0006 Pi</p>
-                    <button class="pay-btn" onclick="payWithPi(0.0006, 'Mafunzo ya AI: Kutafsiri Picha')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                    <button type="button" class="pay-btn"
+                            data-service-id="ai_vision"
+                            data-amount="0.0006"
+                            data-memo="Mafunzo ya AI: Kutafsiri Picha"
+                            onclick="payWithPi(0.0006, 'Mafunzo ya AI: Kutafsiri Picha', 'ai_vision')"
+                            data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
                 </div>
             </div>
 
@@ -385,7 +479,12 @@
                 <div class="card-body">
                     <h3 data-sw="(E) Kuandika code" data-en="(E) Coding with AI">(E) Kuandika code</h3>
                     <p class="price">0.0008 Pi</p>
-                    <button class="pay-btn" onclick="payWithPi(0.0008, 'Mafunzo ya AI: Kuandika Code')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                    <button type="button" class="pay-btn"
+                            data-service-id="ai_coding"
+                            data-amount="0.0008"
+                            data-memo="Mafunzo ya AI: Kuandika Code"
+                            onclick="payWithPi(0.0008, 'Mafunzo ya AI: Kuandika Code', 'ai_coding')"
+                            data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
                 </div>
             </div>
 
@@ -395,14 +494,19 @@
                 <div class="card-body">
                     <h3 data-sw="(F) Kunakili mwonekano wa app" data-en="(F) Cloning App UI Design">(F) Kunakili mwonekano wa app</h3>
                     <p class="price">0.0094 Pi</p>
-                    <button class="pay-btn" onclick="payWithPi(0.0094, 'Mafunzo ya AI: Kunakili Mwonekano wa App')" data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
+                    <button type="button" class="pay-btn"
+                            data-service-id="ai_ui_clone"
+                            data-amount="0.0094"
+                            data-memo="Mafunzo ya AI: Kunakili Mwonekano wa App"
+                            onclick="payWithPi(0.0094, 'Mafunzo ya AI: Kunakili Mwonekano wa App', 'ai_ui_clone')"
+                            data-sw="Lipia kwa Pi" data-en="Pay with Pi">Lipia kwa Pi</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- KITUFE CHA WHATSAPP -->
-    <a href="https://wa.me/255698711607" target="_blank" class="whatsapp-float">
+    <a href="https://wa.me/255698711607" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
         <i class="fab fa-whatsapp"></i>
         <span>WhatsApp</span>
     </a>
@@ -410,7 +514,7 @@
     <!-- MODAL YA KUKUZA PICHA -->
     <div id="imgModal" class="image-modal" onclick="this.style.display='none'">
         <span class="close-modal">&times;</span>
-        <img id="zoomedImg" src="">
+        <img id="zoomedImg" src="" alt="Picha iliyokuzwa">
     </div>
 
     <!-- MODAL YA MAELEZO YA CHINI -->
@@ -425,25 +529,93 @@
     <!-- FOOTER / SEHEMU YA CHINI KABISA -->
     <footer>
         <div class="footer-links">
-            <button class="footer-btn" onclick="showInfo('terms')">TERMS & CONDITIONS</button>
-            <button class="footer-btn" onclick="showInfo('privacy')">PRIVACY POLICY</button>
-            <button class="footer-btn" onclick="showInfo('about')">ABOUT US</button>
+            <button type="button" class="footer-btn" onclick="showInfo('terms')">TERMS & CONDITIONS</button>
+            <button type="button" class="footer-btn" onclick="showInfo('privacy')">PRIVACY POLICY</button>
+            <button type="button" class="footer-btn" onclick="showInfo('about')">ABOUT US</button>
         </div>
         <p>&copy; 2026 | Dar es Salaam, Tanzania</p>
     </footer>
 
-    <!-- KODI YA KUDHIBITI LUGHA, ZOOM NA MAELEZO -->
+    <!-- DARAJA LA UI NA MATUKIO YA PI (LINASOMWA NA script.js) -->
     <script>
+        const PiAppUI = {
+            lang: 'sw',
+            user: null,
+            sdkReady: false,
+
+            setStatus(messageKey, type = 'info', customText = null) {
+                const bar = document.getElementById('piStatusBar');
+                const textEl = document.getElementById('piStatusText');
+                if (!bar || !textEl) return;
+
+                bar.className = 'pi-status-bar' + (type === 'warn' ? ' warn' : type === 'ok' ? ' ok' : '');
+                if (customText) {
+                    textEl.textContent = customText;
+                    return;
+                }
+                const sw = textEl.getAttribute('data-sw');
+                const en = textEl.getAttribute('data-en');
+                textEl.textContent = this.lang === 'sw' ? (sw || messageKey) : (en || messageKey);
+            },
+
+            setUser(user) {
+                this.user = user || null;
+                const badge = document.getElementById('piUserBadge');
+                const authBtn = document.getElementById('piAuthBtn');
+                if (badge) {
+                    badge.textContent = user && user.username ? `@${user.username}` : '';
+                }
+                if (authBtn && user && user.username) {
+                    authBtn.textContent = `@${user.username}`;
+                }
+                window.dispatchEvent(new CustomEvent('pi:user-changed', { detail: { user: this.user } }));
+            },
+
+            setPaymentsEnabled(enabled) {
+                document.querySelectorAll('.pay-btn').forEach(btn => {
+                    btn.disabled = !enabled;
+                });
+            },
+
+            initSdk(options = { version: '2.0', sandbox: false }) {
+                if (!window.Pi || typeof window.Pi.init !== 'function') {
+                    this.sdkReady = false;
+                    this.setPaymentsEnabled(false);
+                    this.setStatus(
+                        'Fungua ukurasa huu ndani ya Pi Browser ili kulipa kwa Pi.',
+                        'warn',
+                        this.lang === 'sw'
+                            ? 'Pi SDK haijapatikana. Fungua app hii ndani ya Pi Browser.'
+                            : 'Pi SDK not detected. Open this app inside Pi Browser.'
+                    );
+                    return false;
+                }
+                window.Pi.init(options);
+                this.sdkReady = true;
+                this.setPaymentsEnabled(true);
+                window.dispatchEvent(new CustomEvent('pi:sdk-ready', { detail: options }));
+                return true;
+            }
+        };
+
+        window.PiAppUI = PiAppUI;
+
         let currentLang = 'sw';
 
         function toggleLanguage() {
             currentLang = currentLang === 'sw' ? 'en' : 'sw';
+            PiAppUI.lang = currentLang;
+            document.documentElement.lang = currentLang;
+
             const toggleBtn = document.getElementById('langToggle');
             toggleBtn.textContent = currentLang === 'sw' ? 'English' : 'Kiswahili';
 
             document.querySelectorAll('[data-sw]').forEach(el => {
+                if (el.id === 'piStatusText' && el.dataset.liveText === 'true') return;
                 el.textContent = el.getAttribute(`data-${currentLang}`);
             });
+
+            window.dispatchEvent(new CustomEvent('pi:lang-changed', { detail: { lang: currentLang } }));
         }
 
         function zoomImage(src) {
@@ -481,17 +653,36 @@
             document.getElementById('infoModal').style.display = 'none';
         }
 
-        // Fallback ya kitufe cha kulipia kama script.js bado haijawekwa
-        function payWithPi(amount, memo) {
-            if (typeof window.startPiPayment === 'function') {
-                window.startPiPayment(amount, memo);
+        // Inaita uthibitisho au malipo yaliyopo ndani ya script.js
+        document.getElementById('piAuthBtn').addEventListener('click', () => {
+            if (typeof window.authenticatePiUser === 'function') {
+                window.authenticatePiUser();
             } else {
-                alert((currentLang === 'sw' ? 'Unalipia: ' : 'Paying for: ') + memo + '\n' + (currentLang === 'sw' ? 'Kiasi: ' : 'Amount: ') + amount + ' Pi');
+                window.dispatchEvent(new CustomEvent('pi:auth-requested'));
+            }
+        });
+
+        function payWithPi(amount, memo, serviceId = '') {
+            if (typeof window.startPiPayment === 'function') {
+                window.startPiPayment({ amount, memo, serviceId, lang: currentLang });
+            } else {
+                PiAppUI.setStatus(
+                    'script.js haijapakia',
+                    'warn',
+                    currentLang === 'sw'
+                        ? 'Mfumo wa malipo (script.js) haujapakia bado. Jaribu tena.'
+                        : 'Payment handler (script.js) is not loaded yet. Please retry.'
+                );
             }
         }
+
+        // Jaribio la awali la kuwasha SDK; script.js inaweza kuita PiAppUI.initSdk({ version: '2.0', sandbox: true/false })
+        window.addEventListener('DOMContentLoaded', () => {
+            PiAppUI.initSdk({ version: '2.0', sandbox: false });
+        });
     </script>
 
-    <!-- Mstari wa kuunganisha script.js ili malipo ya Pi yasisumbue -->
+    <!-- Muunganisho mkuu wa Pi Auth, Approve, Complete & Backend Verification -->
     <script src="script.js"></script>
 </body>
 </html>
