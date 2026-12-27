@@ -7,11 +7,11 @@ const CONFIG = {
   sandbox: false,
   // Weka URL ya server inayoendesha mafaili ya api/ (mfano Vercel). Bila slash mwishoni.
   backendBaseUrl: "https://privacy-policyigithubio.vercel.app",
-  // Njia hizi zinalingana na mafaili api/approve.js, api/complete.js, api/incomplete.js
+  // Njia hizi zinalingana na mafaili api/pi-approve.js, api/pi-complete.js, api/pi-incomplete.js
   paths: {
-    approve: "/api/approve",
-    complete: "/api/complete",
-    incomplete: "/api/incomplete"
+    approve: "/api/pi-approve",
+    complete: "/api/pi-complete",
+    incomplete: "/api/pi-incomplete"
   },
   scopes: ["username", "payments"]
 };
