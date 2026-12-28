@@ -583,6 +583,18 @@
         </div>
     </div>
 
+    <!-- FOOTER yenye vitufe vilivyorudishwa -->
+    <footer>
+        <div class="footer-links">
+            <button type="button" class="footer-btn" onclick="openInfoModal('terms')" data-sw="TERMS & CONDITIONS" data-en="TERMS & CONDITIONS">TERMS & CONDITIONS</button>
+            <button type="button" class="footer-btn" onclick="openInfoModal('privacy')" data-sw="PRIVACY POLICY" data-en="PRIVACY POLICY">PRIVACY POLICY</button>
+            <button type="button" class="footer-btn" onclick="openInfoModal('about')" data-sw="ABOUT US" data-en="ABOUT US">ABOUT US</button>
+        </div>
+        <p data-sw="&copy; 2026 Huduma za Ushauri na Mafunzo ya AI. Haki zote zimehifadhiwa." data-en="&copy; 2026 AI Training & Career Guidance Services. All rights reserved.">
+            &copy; 2026 Huduma za Ushauri na Mafunzo ya AI. Haki zote zimehifadhiwa.
+        </p>
+    </footer>
+
     <a class="whatsapp-float" href="https://wa.me/255000000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
         <i class="fab fa-whatsapp"></i>
         <span>WhatsApp</span>
@@ -759,6 +771,56 @@
                     if (m) m.style.display = "none";
                 };
             }
+
+            // Kazi ya kufungua maelezo ya TERMS, PRIVACY na ABOUT US
+            if (typeof window.openInfoModal !== "function") {
+                window.openInfoModal = function (type) {
+                    const modal = document.getElementById("infoModal");
+                    const title = document.getElementById("infoModalTitle");
+                    const body = document.getElementById("infoModalBody");
+                    const lang = document.documentElement.lang === "en" ? "en" : "sw";
+
+                    const content = {
+                        terms: {
+                            sw: {
+                                title: "Vigezo na Masharti (Terms & Conditions)",
+                                body: "<p>Kwa kutumia huduma zetu na kufanya malipo kupitia Pi Coin, unakubali vigezo na masharti yetu. Huduma zote za ushauri na mafunzo ya AI hutolewa mtandaoni baada ya uthibitisho wa malipo.</p>"
+                            },
+                            en: {
+                                title: "Terms & Conditions",
+                                body: "<p>By using our services and making payments via Pi Coin, you agree to our terms and conditions. All career guidance and AI training services are delivered online upon payment confirmation.</p>"
+                            }
+                        },
+                        privacy: {
+                            sw: {
+                                title: "Sera ya Faragha (Privacy Policy)",
+                                body: "<p>Tunathamini faragha yako. Tunatumia jina lako la mtumiaji la Pi (username) kwa ajili ya uthibitisho wa malipo na mawasiliano ya huduma pekee. Hatuuzi wala kushiriki taarifa zako na wahusika wengine.</p>"
+                            },
+                            en: {
+                                title: "Privacy Policy",
+                                body: "<p>We value your privacy. We use your Pi username solely for payment verification and service communication. We do not sell or share your personal information with third parties.</p>"
+                            }
+                        },
+                        about: {
+                            sw: {
+                                title: "Kuhusu Sisi (About Us)",
+                                body: "<p>Tupo Dar es Salaam, Tanzania. Tunatoa huduma za ushauri wa fani za kipato na mafunzo ya vitendo ya Akili Mnemba (AI) popote ulipo, kwa malipo nafuu na salama kupitia Pi Network.</p>"
+                            },
+                            en: {
+                                title: "About Us",
+                                body: "<p>We are located in Dar es Salaam, Tanzania. We provide income career guidance and practical Artificial Intelligence (AI) training wherever you are, with affordable and secure payments via Pi Network.</p>"
+                            }
+                        }
+                    };
+
+                    if (modal && title && body && content[type]) {
+                        title.textContent = content[type][lang].title;
+                        body.innerHTML = content[type][lang].body;
+                        modal.style.display = "flex";
+                    }
+                };
+            }
+
             if (typeof window.closeInfoModal !== "function") {
                 window.closeInfoModal = function () {
                     const m = document.getElementById("infoModal");
